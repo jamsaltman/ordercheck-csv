@@ -1,0 +1,7 @@
+__pycache__/
+.DS_Store
+*.csv
+!example.csv
+!example-result/cleaned-sales.csv
+changelog.md
+!example-result/changelog.md

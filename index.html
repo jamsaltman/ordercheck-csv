@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Clean order CSV files locally, keep conflicting orders, and download a record of every change. A free browser tool with a matching Python script.">
+<title>OrderCheck — Clean your sales CSV</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<script defer src="clean.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="./"><img src="mark.svg" alt="" width="30" height="30">OrderCheck</a>
+  <nav aria-label="Main">
+    <button class="plain" data-dialog="format">CSV format</button>
+    <a class="source" href="https://github.com/jamsaltman/ordercheck-csv">GitHub ↗</a>
+    <button class="custom" data-dialog="quote">Custom formats <span>↗</span></button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Clean your order CSV.</h1>
+      <p>Remove duplicates, standardize dates and amounts, and see which orders still need a second look.</p>
+    </div>
+    <div class="pick">
+      <button class="primary" id="choose"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Choose CSV</button>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+      <span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Files stay on this device</span>
+    </div>
+  </section>
+  <p class="error" role="alert" id="error" hidden></p>
+  <section class="sheet" aria-labelledby="filename">
+    <div class="filebar">
+      <div class="filegroup">
+        <svg class="doc" aria-hidden="true" width="22" height="24" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M8.5 12H15m-6.5 4H15"/></svg>
+        <h2 id="filename">example.csv</h2><span class="sample" id="sample">Sample data</span>
+        <button class="link" id="reset" hidden>Clear &amp; reset</button>
+      </div>
+      <div class="actions">
+        <button class="plain" id="log">Audit log ↓</button>
+        <button class="save" id="save"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download CSV</button>
+      </div>
+    </div>
+    <div class="stats" aria-live="polite">
+      <div><span>Input rows</span><b id="total">–</b></div>
+      <div><span>Duplicates removed</span><b id="dups">–</b></div>
+      <div><span>Rows kept</span><b id="kept">–</b></div>
+      <div><span>Kept for review</span><b id="review">–</b></div>
+    </div>
+    <div class="browse">
+      <div class="filters" role="group" aria-label="Filter rows">
+        <button aria-pressed="true" data-mode="all">All rows</button>
+        <button aria-pressed="false" data-mode="review">Needs review</button>
+        <button aria-pressed="false" data-mode="removed">Removed</button>
+      </div>
+      <label class="search"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label="Find order ID" placeholder="Find order ID" id="query"></label>
+    </div>
+    <div class="wide" tabindex="0" role="region" aria-label="Order audit">
+      <table>
+        <thead><tr><th>Source</th><th>Order ID</th><th>Date</th><th>City</th><th>Customer</th><th class="money">Amount</th><th>Result</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="paging"><span id="counts" role="status"></span><div><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+  </section>
+  <aside><span>The CSV keeps flagged rows. Check them before using totals.</span><button class="link" data-dialog="format">How it works</button></aside>
+  <footer>OrderCheck <span>·</span> Open source <span>·</span> Built with OpenAI Codex <a href="https://github.com/jamsaltman/ordercheck-csv/blob/main/clean_sales.py">Python script ↗</a></footer>
+</main>
+<dialog id="quote" aria-labelledby="quote-heading">
+  <button class="close" aria-label="Close" data-close>×</button>
+  <h2 id="quote-heading">Your export, your rules</h2>
+  <p>For <strong>US$125</strong>, get a reusable Python cleaner for one CSV layout, one agreed duplicate rule and up to three field conversions. Includes a sample output, audit log, regression tests and one revision.</p>
+  <p>Start with the column names and two invented rows. Describe what the output should look like. Work uses AI assistance. Scope, timing and payment are agreed before work begins.</p>
+  <p class="notice">GitHub issues are public. Never post real customer details, private files or payment information.</p>
+  <a class="primary" href="https://github.com/jamsaltman/ordercheck-csv/issues/new?template=custom.yml">Request a custom version ↗</a>
+</dialog>
+<dialog id="format" aria-labelledby="format-heading">
+  <button class="close" aria-label="Close" data-close>×</button>
+  <h2 id="format-heading">One row per order</h2>
+  <p>Choose a UTF-8 CSV up to 5 MB and 50,000 data rows with these five columns in any order.</p>
+  <code>order_id,date,city,amount,customer</code>
+  <p>Use one currency per file. Dates accept YYYY-MM-DD, YYYY/M/D or M-D-YYYY. Amounts allow a $ or ¥ prefix, grouped thousands and up to two decimal places. Quote amounts with commas.</p>
+  <p>OrderCheck trims spaces and standardizes dates, amounts and single-word city names in all upper or lower case. A duplicate must match on all five cleaned fields. Different versions of an order stay in the file for review, as do blanks in city, amount or customer.</p>
+  <p>Source numbers count CSV records. The header is record 1. Downloads always include the full result, regardless of the view.</p>
+  <a href="example.csv" download class="primary">Download sample CSV ↓</a>
+</dialog>
+<template id="fixture">order_id,date,city,amount,customer
+#1048,2026/12/9,OSAKA,"¥1,280",Kai
+#1049,12-10-2026,Kyoto,3600,Robyn
+#1050,2026-12-10,Tokyo,,Arden
+#1048,2026-12-09,Osaka,1280.00,Kai
+#1051,2026/12/10,Kobe,820.00,Mina
+#1051,2026/12/10,Kobe,920.00,Mina
+#1052,2026-12-11,Tokyo,0.00,Jamie
+#1053,2026-12-11,nara,400,
+#1054,2026/12/12,OSAKA,450,Jules
+#1055,12-12-2026,Yokohama,-195.00,"Chen, Lee"
+#1056,2026-12-13,Kyoto,860.00,Ren
+#1056,2026-12-13,Kyoto,860.00,Ren
+</template>
+<noscript>Enable JavaScript for local processing, or use the Python script on GitHub.</noscript>
+</body>
+</html>

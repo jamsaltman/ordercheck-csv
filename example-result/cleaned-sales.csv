@@ -1,0 +1,11 @@
+order_id,date,city,amount,customer
+#1048,2026-12-09,Osaka,1280.00,Kai
+#1049,2026-12-10,Kyoto,3600.00,Robyn
+#1050,2026-12-10,Tokyo,,Arden
+#1051,2026-12-10,Kobe,820.00,Mina
+#1051,2026-12-10,Kobe,920.00,Mina
+#1052,2026-12-11,Tokyo,0.00,Jamie
+#1053,2026-12-11,Nara,400.00,
+#1054,2026-12-12,Osaka,450.00,Jules
+#1055,2026-12-12,Yokohama,-195.00,"Chen, Lee"
+#1056,2026-12-13,Kyoto,860.00,Ren
