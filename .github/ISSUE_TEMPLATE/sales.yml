@@ -1,0 +1,17 @@
+name: Discuss a sales sync
+description: Ask about a one-way Gumroad to Airtable setup without posting customer data.
+title: "[Sales sync] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public inquiry. Please do not post customer details, emails, account IDs,
+        access links or credentials. A short description or a request to discuss a demo is enough.
+        There is no purchase or commitment here. Work uses OpenAI Codex.
+  - type: textarea
+    id: needs
+    attributes:
+      label: What would you like the sync to do?
+      description: For example, one table refreshed hourly, with refund status and a daily check.
+    validations:
+      required: true

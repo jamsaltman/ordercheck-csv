@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Run a Gumroad to Airtable example with repeat orders, missed sales and refunds. Inspect the records and the update payload.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Gumroad to Airtable · OrderCheck</title>
+<link rel="icon" type="image/svg+xml" href="../mark.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="sales.css">
+<script src="sync.js" defer></script>
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="../"><img src="../mark.svg" width="30" height="30" alt="">OrderCheck</a>
+<nav><a class="source" href="https://github.com/jamsaltman/ordercheck-csv/tree/main/sales">Code &amp; tests ↗</a>
+<a class="custom" href="https://github.com/jamsaltman/ordercheck-csv/issues/new?template=sales.yml">Discuss a setup <span>↗</span></a></nav>
+</div></header>
+<main class="wrap">
+<section class="intro">
+<div><p class="kicker">Interactive sales demo</p><h1>Gumroad to Airtable</h1>
+<p>Three sales. Two customers. Try sending the same sales twice or refunding one. Watch which rows change.</p></div>
+</section>
+<section class="sheet" aria-label="Sample sync">
+<div class="filebar">
+  <div class="filegroup"><h2>Sales table</h2><span class="sample">Simulated</span></div>
+  <div class="actions"><button class="link" id="reset">Reset demo</button><button class="save" id="export">Download sample CSV ↓</button></div>
+</div>
+<div class="tools">
+  <button class="primary" id="replay">Replay the sync</button>
+  <button class="scenario" id="refund">Refund S-1001</button>
+  <button class="scenario" id="recover">Recover a missed sale</button>
+</div>
+<div class="result" role="status" aria-live="polite"><span id="result"></span><span id="total"></span></div>
+<div class="wide">
+<table>
+<thead><tr><th>Sale ID</th><th>Customer</th><th>Sold at (UTC)</th><th>Product ID</th><th>Original USD</th><th>Status</th></tr></thead>
+<tbody id="sales"></tbody>
+</table>
+</div>
+<details id="request"><summary>Inspect the last Airtable request</summary><pre id="payload"></pre></details>
+</section>
+<p class="explain">Only sample data is used. All calculations run in your browser. No account is connected and no requests are sent.</p>
+<section class="note">
+  <h2>What happens on a real run?</h2>
+  <p>A scheduled sync reads the latest sale records and matches each Airtable row by sale ID. A repeat purchase gets a new row. A refund updates the original row. The original price stays visible for reference.</p>
+  <p>The example uses two overlapping pages of sales and skips a test order. The request view shows the exact fields that would be sent. The demo never sends follow-up emails.</p>
+</section>
+<footer>OrderCheck <span>·</span> Built with OpenAI Codex <a href="https://github.com/jamsaltman/ordercheck-csv/tree/main/sales">Review the source ↗</a></footer>
+</main>
+</body>
+</html>

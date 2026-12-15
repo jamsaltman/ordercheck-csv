@@ -6,6 +6,8 @@ If the same order appears twice with different amounts, which row would you dele
 
 The sample contains 12 invented entries. Two duplicate rows drop out. Four of the ten remaining rows need a look, including both versions of order #1051. Filter **Needs review** and search for **1051** to see the difference.
 
+For a worked integration example, [try the Gumroad to Airtable demo](https://jamsaltman.github.io/ordercheck-csv/sales/). Replay a batch, record a refund, recover a missed sale and inspect the proposed Airtable updates. This simulation uses invented data and no live accounts.
+
 ## Run locally
 
 Use **Choose CSV** in the demo or download this repository and open `index.html` in a browser. Files are processed on the device. No external libraries, analytics or account required. To run from a terminal, use Python 3.9 or later with a fresh output directory.
