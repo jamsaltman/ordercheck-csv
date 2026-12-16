@@ -1,37 +1,17 @@
-name: Custom CSV format
-description: Ask about a US$125 Python adaptation. Use invented examples only.
-title: "[Custom format] "
+name: Ask about a custom CSV fix
+description: Describe your sales export problem in one sentence. No file needed.
+title: "[Custom CSV] "
 body:
   - type: markdown
     attributes:
       value: |
-        **This is public.** Do not attach a real export or include personal, sensitive, account or payment data.
-        The US$125 offer covers a reusable Python cleaner for one CSV format, one duplicate rule,
-        up to three field conversions, a change log, tests and one revision. Work uses OpenAI Codex.
-        An inquiry creates no purchase, payment obligation or delivery commitment.
+        **This is public.** Do not post files, real records, contact information, account details or payment data.
+        The US$125 proposal covers one CSV layout, one agreed duplicate rule and up to three field conversions.
+        Work uses OpenAI Codex. A question creates no purchase or commitment.
   - type: textarea
-    id: input
+    id: problem
     attributes:
-      label: Column names and two invented rows
-      description: Use only synthetic data that you can share publicly.
-      render: csv
+      label: What goes wrong in the export?
+      placeholder: My weekly file repeats orders, but some repeated IDs are legitimate line items.
     validations:
       required: true
-  - type: textarea
-    id: outcome
-    attributes:
-      label: Expected output and duplicate rule
-      description: Which records should be kept, changed or flagged?
-    validations:
-      required: true
-  - type: input
-    id: target
-    attributes:
-      label: Approximate row count and target date
-  - type: checkboxes
-    id: consent
-    attributes:
-      label: Public example
-      options:
-        - label: All examples are invented and suitable for a public discussion.
-          required: true

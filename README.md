@@ -4,7 +4,9 @@
 
 If the same order appears twice with different amounts, which row would you delete? OrderCheck keeps both and shows you where to look. When all five fields match after cleanup, it keeps the first row and logs the duplicate.
 
-The sample contains 12 invented entries. Two duplicate rows drop out. Four of the ten remaining rows need a look, including both versions of order #1051. Filter **Needs review** and search for **1051** to see the difference.
+The [12-row example](https://jamsaltman.github.io/ordercheck-csv/#example) uses invented orders. Select **#1048** to see a duplicate removed after formatting. Select **#1051** to see why both 820.00 and 920.00 stay in the file. Ten rows remain, four flagged for review.
+
+Have a different export? See the [US$125 custom CSV fix](#custom-formats) for a reusable version that follows your rules.
 
 For a worked integration example, [try the Gumroad to Airtable demo](https://jamsaltman.github.io/ordercheck-csv/sales/). Replay a batch, record a refund, recover a missed sale and inspect the proposed Airtable updates. This simulation uses invented data and no live accounts.
 
@@ -46,6 +48,12 @@ The second command requires Node.js 20+ and Python. It compares both engines on 
 
 ## Custom formats
 
-[Request a US$125 adaptation](https://github.com/jamsaltman/ordercheck-csv/issues/new?template=custom.yml) if your export has different columns or duplicate rules. The scope covers one CSV layout, one duplicate rule and up to three field conversions, delivered as a reusable Python script with an example, audit log, regression tests and one revision. Share only a header and invented records. Scope, timing and payment are confirmed separately before any work starts.
+**US$125 one time** for a Python script you can rerun locally on each new sales export. The quote covers one CSV layout, one agreed duplicate rule, up to three field conversions, a change log, tests and one revision. No subscription or store login.
 
-Created and tested with OpenAI Codex. Custom work is AI-assisted. MIT licensed.
+We agree on an example before work starts. For instance, if an exact repeat should count once but different amounts for the same order should both stay for review, the tests will check both cases.
+
+[Ask about your export on GitHub](https://github.com/jamsaltman/ordercheck-csv/issues/new?template=custom.yml). One sentence about the problem is enough. GitHub issues are public. Leave out real records, contact details and attachments. If we’re already in touch, just reply there.
+
+OpenAI Codex assists with implementation and testing. The owner confirms the scope, price, timing and payment arrangements before work starts. A question creates no obligation.
+
+The free tool is MIT licensed and was built and tested with OpenAI Codex.

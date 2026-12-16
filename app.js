@@ -3,6 +3,7 @@ const byId = id => document.getElementById(id);
 const pageSize = 6;
 let data, mode, page, revision = 0;
 const filters = document.querySelectorAll('[data-mode]');
+const examples = document.querySelectorAll('[data-order]');
 
 function addCell(row, text, cls) {
   const cell = row.insertCell();
@@ -13,6 +14,9 @@ function addCell(row, text, cls) {
 
 function render() {
   const search = byId('query').value.toLowerCase().trim();
+  for (const btn of examples) {
+    btn.setAttribute('aria-pressed', String(mode === 'all' && search === btn.dataset.order));
+  }
   const shown = data[mode].filter(item => item.data.order_id.toLowerCase().includes(search));
   const start = page * pageSize;
   const end = Math.min(start + pageSize, shown.length);
@@ -68,6 +72,7 @@ function loadData(text, name, sample) {
   data = next;
   byId('filename').textContent = name;
   byId('sample').hidden = !sample;
+  byId('example').hidden = !sample;
   byId('reset').hidden = sample;
   byId('error').hidden = true;
   byId('query').value = '';
@@ -114,6 +119,10 @@ byId('file').onchange = async e => {
   }
 };
 filters.forEach(button => button.onclick = () => selectFilter(button.dataset.mode));
+examples.forEach(button => button.onclick = () => {
+  byId('query').value = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.order;
+  selectFilter('all');
+});
 byId('query').oninput = () => { page = 0; render(); };
 byId('prev').onclick = () => { page--; render(); };
 byId('next').onclick = () => { page++; render(); };

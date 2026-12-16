@@ -17,7 +17,7 @@
   <nav aria-label="Main">
     <button class="plain" data-dialog="format">CSV format</button>
     <a class="source" href="https://github.com/jamsaltman/ordercheck-csv">GitHub ↗</a>
-    <button class="custom" data-dialog="quote">Custom formats <span>↗</span></button>
+    <button class="custom" data-dialog="quote" aria-haspopup="dialog">Custom CSV fix <span>↗</span></button>
   </nav>
 </div></header>
 <main class="wrap">
@@ -51,6 +51,11 @@
       <div><span>Rows kept</span><b id="kept">–</b></div>
       <div><span>Kept for review</span><b id="review">–</b></div>
     </div>
+    <div id="example" class="examples">
+      <span>Compare sample orders</span>
+      <button data-order="1048" aria-pressed="false" aria-controls="rows">#1048 · Exact repeat</button>
+      <button data-order="1051" aria-pressed="false" aria-controls="rows">#1051 · Different totals</button>
+    </div>
     <div class="browse">
       <div class="filters" role="group" aria-label="Filter rows">
         <button aria-pressed="true" data-mode="all">All rows</button>
@@ -73,11 +78,12 @@
 </main>
 <dialog id="quote" aria-labelledby="quote-heading">
   <button class="close" aria-label="Close" data-close>×</button>
-  <h2 id="quote-heading">Your export, your rules</h2>
-  <p>For <strong>US$125</strong>, get a reusable Python cleaner for one CSV layout, one agreed duplicate rule and up to three field conversions. Includes a sample output, audit log, regression tests and one revision.</p>
-  <p>Start with the column names and two invented rows. Describe what the output should look like. Work uses AI assistance. Scope, timing and payment are agreed before work begins.</p>
-  <p class="notice">GitHub issues are public. Never post real customer details, private files or payment information.</p>
-  <a class="primary" href="https://github.com/jamsaltman/ordercheck-csv/issues/new?template=custom.yml">Request a custom version ↗</a>
+  <h2 id="quote-heading">Need different rules?</h2>
+  <p>For <strong>US$125 one time</strong>, get a Python script you can reuse on each new export. It runs on your computer and logs every change.</p>
+  <p>One CSV layout, one duplicate rule and up to three field conversions. Includes tests and one revision. Work uses OpenAI Codex. Scope, timing and price are confirmed before work begins.</p>
+  <p>What goes wrong in your export? One sentence is enough. If we’re already in touch, just reply there.</p>
+  <p class="notice">GitHub issues are public. Leave out files, customer data, account and contact details.</p>
+  <a class="primary" href="https://github.com/jamsaltman/ordercheck-csv/issues/new?template=custom.yml">Ask on GitHub ↗</a>
 </dialog>
 <dialog id="format" aria-labelledby="format-heading">
   <button class="close" aria-label="Close" data-close>×</button>
