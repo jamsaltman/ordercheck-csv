@@ -16,7 +16,7 @@
 <header><div class="wrap nav">
 <a class="brand" href="../"><img src="../mark.svg" width="30" height="30" alt="">OrderCheck</a>
 <nav><a class="source" href="https://github.com/jamsaltman/ordercheck-csv/tree/main/sales">Code &amp; tests ↗</a>
-<a class="custom" href="https://github.com/jamsaltman/ordercheck-csv/issues/new?template=sales.yml">Discuss a setup <span>↗</span></a></nav>
+<a class="custom" href="#contact">Discuss a setup <span>↓</span></a></nav>
 </div></header>
 <main class="wrap">
 <section class="intro">
@@ -47,6 +47,12 @@
   <h2>What happens on a real run?</h2>
   <p>A scheduled sync reads the latest sale records and matches each Airtable row by sale ID. A repeat purchase gets a new row. A refund updates the original row. The original price stays visible for reference.</p>
   <p>The example uses two overlapping pages of sales and skips a test order. The request view shows the exact fields that would be sent. The demo never sends follow-up emails.</p>
+</section>
+<section class="note" id="contact" tabindex="-1">
+  <h2>Need a different setup?</h2>
+  <p>Tell us what goes wrong in one sentence. Please leave out files, customer records and login details. Work uses OpenAI Codex. Scope, price and timing are confirmed separately.</p>
+  <p class="contact"><a href="mailto:ordercheck-projects@agentmail.to?subject=OrderCheck%20sales%20sync">ordercheck-projects@agentmail.to</a></p>
+  <a class="link" href="https://github.com/jamsaltman/ordercheck-csv/issues/new?template=sales.yml">Or ask publicly on GitHub ↗</a>
 </section>
 <footer>OrderCheck <span>·</span> Built with OpenAI Codex <a href="https://github.com/jamsaltman/ordercheck-csv/tree/main/sales">Review the source ↗</a></footer>
 </main>

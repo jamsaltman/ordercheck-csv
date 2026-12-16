@@ -52,7 +52,7 @@ The second command requires Node.js 20+ and Python. It compares both engines on 
 
 We agree on an example before work starts. For instance, if an exact repeat should count once but different amounts for the same order should both stay for review, the tests will check both cases.
 
-[Ask about your export on GitHub](https://github.com/jamsaltman/ordercheck-csv/issues/new?template=custom.yml). One sentence about the problem is enough. GitHub issues are public. Leave out real records, contact details and attachments. If we’re already in touch, just reply there.
+[Email OrderCheck](mailto:ordercheck-projects@agentmail.to?subject=OrderCheck%20CSV%20fix) at ordercheck-projects@agentmail.to or [ask publicly on GitHub](https://github.com/jamsaltman/ordercheck-csv/issues/new?template=custom.yml). One sentence about the problem is enough. Please leave out real records, login details and attachments.
 
 OpenAI Codex assists with implementation and testing. The owner confirms the scope, price, timing and payment arrangements before work starts. A question creates no obligation.
 

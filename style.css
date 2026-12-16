@@ -84,6 +84,9 @@ footer a { margin-left:auto; }
 dialog { width:min(92vw,510px); padding:32px; color:inherit; overflow:auto; max-height:90svh; }
 dialog h2 { font-size:24px; white-space:normal; padding-right:20px; }
 dialog p { line-height:1.55; }
+.contact { color:var(--green); overflow-wrap:anywhere; font-size:14px; }
+dialog .contact { margin:8px 0 16px; }
+.contact a { text-decoration:underline; text-underline-offset:3px; }
 dialog code { padding:8px; display:block; overflow-wrap:anywhere; background:var(--paper); font-size:13px; }
 dialog::backdrop { background:#122c2366; }
 .close { position:absolute; top:13px; right:13px; font-size:24px; padding:0 9px; }
